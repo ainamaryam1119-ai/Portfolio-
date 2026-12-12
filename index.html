@@ -590,6 +590,7 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
    modal.classList.add('open');document.body.classList.add('project-modal-open');modal.querySelector('.project-detail-close').focus();
  }
  function closeDetails(){if(!modal)return;modal.classList.remove('open');document.body.classList.remove('project-modal-open')}
+ cards.forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('a,button')||e.target.closest('.art'))return;openDetails(card)}));
  updateProjectScroll();
  document.addEventListener('keydown',e=>{if(modal?.classList.contains('open')&&e.key==='Escape')closeDetails()});
  if(reduced)deck.classList.add('reduced-motion');
