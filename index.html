@@ -189,65 +189,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .art.run[data-cur="0"]{--ry:-14deg;--rx:10deg;--sc:.88}.art.run[data-cur="1"]{--ry:-10deg;--rx:8deg;--sc:.9}.art.run[data-cur="2"]{--ry:0deg;--rx:4deg;--sc:.94}.art.run[data-cur="3"]{--ry:9deg;--rx:7deg;--sc:.88}
 .flow{position:relative}.flow::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--a),var(--b))}.art.run:not(.fade) .flow::before{animation:aiProg 10.6s linear forwards}@keyframes aiProg{to{width:100%}}
 .art{align-items:stretch}.stage3d,.flow{align-self:stretch;width:100%}
-
-/* Interactive 3D project deck */\n/* Overlap-first composition: cards share one centre and reveal only their edges. */
-.project-deck{isolation:isolate}
-.project-deck .project{backface-visibility:hidden;transform-origin:50% 55%}
-.project-deck .project:not(.is-active){box-shadow:0 18px 48px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.08)}
-.project-deck .project.is-active{box-shadow:0 0 0 1px rgba(103,190,255,.24),0 34px 100px rgba(20,110,210,.3),inset 0 1px rgba(255,255,255,.16)}
-@media(max-width:700px){
- .project-deck .project{width:min(86vw,440px)}
-}
-
-#projects{position:relative;overflow:visible}
-#projects>.project-deck-shell{width:100%;margin:1.5rem auto 0}
-#projects .deck-topline{display:none}
-#projects .project-deck{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;width:100%;height:auto;margin:0;overflow:visible;align-items:stretch}
-#projects .project-deck>.project{position:relative!important;top:auto!important;left:auto!important;width:100%;max-width:none;min-width:0;min-height:0;height:100%;margin:0!important;display:flex;flex-direction:column;overflow:hidden;opacity:1!important;transform:none!important;filter:none;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;will-change:auto}
-#projects .project-deck>.project:hover{transform:translateY(-4px)!important}
-#projects .project-deck .project .art{height:210px;flex:none}
-#projects .project-deck .project .info{padding:1.25rem;display:flex;flex-direction:column;flex:1;min-width:0}
-#projects .project-deck .project .info h3{font-size:1.25rem;line-height:1.3;margin:0 0 .6rem}
-#projects .project-deck .project .info p{line-height:1.6}
-#projects .project-deck .project .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
-#projects .project-deck .project .project-links{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.1rem}
-#projects .project-action{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.62rem .9rem;border-radius:10px;border:1px solid rgba(105,190,255,.38);font:600 .78rem var(--mono);color:#eaf5ff;background:rgba(42,115,194,.18);transition:background .25s,border-color .25s}
-#projects .project-action:hover{background:rgba(54,148,235,.32);border-color:#79c8ff}
-#projects .project-action.primary{background:linear-gradient(120deg,#267bd1,#36a9df);border-color:transparent;color:#06172b}
-#projects .deck-footnote{display:none}
-@media(max-width:700px){
- #projects .project-deck{grid-template-columns:minmax(0,1fr);gap:1.1rem}
- #projects .project-deck>.project{width:100%;max-width:100%}
- #projects .project-deck .project .art{height:180px}
- #projects .project-deck .project .info{padding:1.05rem}
- #projects .project-deck .project .info h3{font-size:1.2rem}
- #projects .project-deck .project .project-links{gap:.5rem}
- #projects .project-action{font-size:.7rem;padding:.58rem .7rem}
- .project-detail-content{padding:1.35rem}
-}
-.project-detail{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:1.2rem;background:rgba(3,8,22,.78);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-.project-detail.open{opacity:1;visibility:visible}
-.project-detail-panel{position:relative;width:min(720px,100%);max-height:min(86vh,820px);overflow:auto;border:1px solid rgba(112,190,255,.42);border-radius:24px;background:linear-gradient(145deg,#142b52,#09142e 72%);box-shadow:0 35px 120px rgba(0,0,0,.55),0 0 70px rgba(44,145,240,.15);transform:translateY(22px) scale(.97);transition:transform .45s cubic-bezier(.2,.85,.2,1)}
-.project-detail.open .project-detail-panel{transform:none}
-.project-detail-close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid rgba(150,205,255,.3);background:#10274a;color:#fff;font-size:1.2rem;cursor:pointer}
-.project-detail-content{padding:2rem}
-.project-detail-content h3{font-size:clamp(1.6rem,4vw,2.2rem);color:#f2f8ff;margin-bottom:.8rem}
-.project-detail-content p{color:#c0d2ec;line-height:1.75}
-.project-detail-content .tags{margin:1.2rem 0}
-.project-detail-content .tags span{color:#d7eaff;border-color:rgba(125,190,255,.32)}
-body.project-modal-open{overflow:hidden}
-@media(max-width:700px){
- #projects .project-deck{height:500px;min-height:500px}
- #projects .project-deck>.project{width:min(88vw,420px);min-height:420px}
- #projects .project-deck .project .art{height:185px}
- #projects .project-deck .project .info{padding:1.1rem 1.15rem}
- #projects .project-deck .project .info h3{font-size:1.3rem}
- #projects .deck-topline{font-size:.58rem;padding-inline:.25rem}
- .project-detail-content{padding:1.35rem}
-}
-@media(prefers-reduced-motion:reduce){
- .project-deck .project,.project-detail,.project-detail-panel,.project-action{transition:none!important}
-}
 </style>
 </head>
 <body>
@@ -328,9 +269,7 @@ body.project-modal-open{overflow:hidden}
 <section class="container" id="projects">
   <h2 class="rv">Projects</h2>
   <p class="sub rv">Selected work. Repositories and results are added as each project grows.</p>
-  <div class="project-deck-shell" aria-label="Interactive project showcase">
-    <div class="deck-topline"><span>PROJECT COLLECTION</span><span class="deck-hint">SCROLL TO EXPLORE</span></div>
-    <div class="projects project-deck" id="projectDeck">
+  <div class="projects">
     <article class="project glass rv tilt">
       <div class="art" tabindex="0" role="button" aria-label="Replay AI learning journey: data, training, learning curves animation"><svg class="pv" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="AI learning journey: data, training, learning curves"><rect x="14" y="4" width="292" height="142" rx="10" style="fill:var(--bg);fill-opacity:.85;stroke:var(--line)"/><circle cx="28" cy="15" r="2.8" style="fill:var(--c)"/><circle cx="38" cy="15" r="2.8" style="fill:var(--a)"/><circle cx="48" cy="15" r="2.8" style="fill:var(--b)"/><path d="M14 26H306" style="stroke:var(--line)"/><circle class="k1" cx="34" cy="50" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.0s"/><circle class="k1" cx="52" cy="66" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.07s"/><circle class="k1" cx="44" cy="88" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.14s"/><circle class="k1" cx="68" cy="56" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.21000000000000002s"/><circle class="k1" cx="76" cy="80" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.28s"/><circle class="k1" cx="60" cy="104" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.35000000000000003s"/><circle class="k1" cx="92" cy="70" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.42000000000000004s"/><circle class="k1" cx="96" cy="96" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.49000000000000005s"/><circle class="k1" cx="40" cy="112" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.56s"/><text class="k1" x="66" y="130" text-anchor="middle" style="font:600 7.5px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Dataset</text><path class="k2 dr" pathLength="1" d="M104 82L126 82M121 78l5 4-5 4" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--mut);stroke-opacity:1;transition-delay:0s"/><rect class="k2" x="132" y="58" width="52" height="48" rx="10" style="fill:var(--a);fill-opacity:.14;stroke:var(--a);transition-delay:0s"/><circle class="k2 pl" cx="148" cy="72" r="3" style="fill:var(--a);opacity:1;transition-delay:0s"/><circle class="k2 pl" cx="148" cy="92" r="3" style="fill:var(--a);opacity:1;transition-delay:0.2s"/><circle class="k2 pl" cx="168" cy="82" r="3" style="fill:var(--a);opacity:1;transition-delay:0.4s"/><rect class="k2 gx" x="140" y="98" width="36" height="3" rx="1.5" style="fill:var(--b);opacity:1;;transition-delay:0s"/><text class="k2" x="158" y="118" text-anchor="middle" style="font:600 7.5px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Model</text><path class="k3 dr" pathLength="1" d="M188 82L206 82M201 78l5 4-5 4" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--mut);stroke-opacity:1;transition-delay:0s"/><path class="k3 dr" pathLength="1" d="M214 40V116H296" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--line);stroke-opacity:1;transition-delay:0.1s"/><path class="k3 dr" pathLength="1" d="M218 50C236 54 248 86 266 96S288 104 294 106" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--a);stroke-opacity:1;transition-delay:0.2s"/><path class="k3 dr" pathLength="1" d="M218 110C236 106 250 78 266 66S288 56 294 52" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--b);stroke-opacity:1;transition-delay:0.5s"/><text class="k3" x="255" y="132" text-anchor="middle" style="font:600 7px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Loss ↓ · Accuracy ↑</text></svg><div class="flow"><span class="fl1">Data</span><i></i><span class="fl2">Training</span><i></i><span class="fl3">Curves</span></div></div>
       <div class="info"><h3>AI learning journey</h3><p>An evolving body of AI work: concepts, experiments and models, documented so others can learn from it.</p><div class="tags"><span>Machine learning</span><span>Python</span><span>Notes</span></div></div>
@@ -355,10 +294,6 @@ body.project-modal-open{overflow:hidden}
       <div class="art" tabindex="0" role="button" aria-label="Replay DSI model: data, model, prediction animation"><svg class="pv" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="DSI model: data, model, prediction"><rect x="14" y="4" width="292" height="142" rx="10" style="fill:var(--bg);fill-opacity:.85;stroke:var(--line)"/><circle cx="28" cy="15" r="2.8" style="fill:var(--c)"/><circle cx="38" cy="15" r="2.8" style="fill:var(--a)"/><circle cx="48" cy="15" r="2.8" style="fill:var(--b)"/><path d="M14 26H306" style="stroke:var(--line)"/><line class="ln1" x1="56" y1="48" x2="160" y2="36" style="stroke:var(--a)"/><line class="ln1" x1="56" y1="48" x2="160" y2="62" style="stroke:var(--a)"/><line class="ln1" x1="56" y1="48" x2="160" y2="88" style="stroke:var(--a)"/><line class="ln1" x1="56" y1="48" x2="160" y2="114" style="stroke:var(--a)"/><line class="ln1" x1="56" y1="78" x2="160" y2="36" style="stroke:var(--a)"/><line class="ln1" x1="56" y1="78" x2="160" y2="62" style="stroke:var(--a)"/><line class="ln1" x1="56" y1="78" x2="160" y2="88" style="stroke:var(--a)"/><line class="ln1" x1="56" y1="78" x2="160" y2="114" style="stroke:var(--a)"/><line class="ln1" x1="56" y1="108" x2="160" y2="36" style="stroke:var(--a)"/><line class="ln1" x1="56" y1="108" x2="160" y2="62" style="stroke:var(--a)"/><line class="ln1" x1="56" y1="108" x2="160" y2="88" style="stroke:var(--a)"/><line class="ln1" x1="56" y1="108" x2="160" y2="114" style="stroke:var(--a)"/><line class="ln2" x1="160" y1="36" x2="250" y2="66" style="stroke:var(--a)"/><line class="ln2" x1="160" y1="36" x2="250" y2="98" style="stroke:var(--a)"/><line class="ln2" x1="160" y1="62" x2="250" y2="66" style="stroke:var(--a)"/><line class="ln2" x1="160" y1="62" x2="250" y2="98" style="stroke:var(--a)"/><line class="ln2" x1="160" y1="88" x2="250" y2="66" style="stroke:var(--a)"/><line class="ln2" x1="160" y1="88" x2="250" y2="98" style="stroke:var(--a)"/><line class="ln2" x1="160" y1="114" x2="250" y2="66" style="stroke:var(--a)"/><line class="ln2" x1="160" y1="114" x2="250" y2="98" style="stroke:var(--a)"/><circle class="k1" cx="56" cy="48" r="4.5" style="fill:var(--b);opacity:1;transition-delay:0.0s"/><circle class="k1" cx="56" cy="78" r="4.5" style="fill:var(--b);opacity:1;transition-delay:0.1s"/><circle class="k1" cx="56" cy="108" r="4.5" style="fill:var(--b);opacity:1;transition-delay:0.2s"/><circle class="k2" cx="160" cy="36" r="4.5" style="fill:var(--a);opacity:1;transition-delay:0.5s"/><circle class="k2" cx="160" cy="62" r="4.5" style="fill:var(--a);opacity:1;transition-delay:0.62s"/><circle class="k2" cx="160" cy="88" r="4.5" style="fill:var(--a);opacity:1;transition-delay:0.74s"/><circle class="k2" cx="160" cy="114" r="4.5" style="fill:var(--a);opacity:1;transition-delay:0.86s"/><circle class="k3 pl3" cx="250" cy="66" r="6" style="fill:var(--c);opacity:1;transition-delay:0s"/><circle class="k3" cx="250" cy="98" r="4.5" style="fill:var(--line);opacity:1;transition-delay:0.15s"/><rect class="k3 gx" x="262" y="63" width="28" height="6" rx="3" style="fill:var(--c);opacity:0.9;;transition-delay:0.3s"/><rect class="k3 gx" x="262" y="95" width="12" height="6" rx="3" style="fill:var(--line);opacity:1;;transition-delay:0.45s"/><text class="k1" x="56" y="134" text-anchor="middle" style="font:600 7.5px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Data</text><text class="k2" x="160" y="134" text-anchor="middle" style="font:600 7.5px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Model</text><text class="k3" x="250" y="134" text-anchor="middle" style="font:600 7.5px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Prediction</text></svg><div class="flow"><span class="fl1">Data</span><i></i><span class="fl2">Model</span><i></i><span class="fl3">Prediction</span></div></div>
       <div class="info"><h3>DSI model</h3><p>The DSI model, a machine learning project. More details coming soon.</p><div class="tags"><span>Machine learning</span><span>Model</span></div></div>
     </article>
-  </div>
-</section>
-
-    <p class="deck-footnote">Scroll down to bring each project into focus.</p>
   </div>
 </section>
 
@@ -520,44 +455,6 @@ let t=[];const clr=()=>{t.forEach(clearTimeout);t=[]},set=n=>{[1,2,3].forEach(i=
 run=()=>{clr();a.classList.remove('run','fade');void a.offsetWidth;a.classList.add('run');set(0);t.push(setTimeout(()=>set(1),300),setTimeout(()=>set(2),2900),setTimeout(()=>set(3),5800),setTimeout(()=>a.classList.add('fade'),10600),setTimeout(run,11100))};
 new IntersectionObserver(e=>{e[0].isIntersecting?run():clr()},{threshold:.4}).observe(a);
 a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run()}})})})();
-</script>
-
-<script>
-/* Accessible, swipeable 3D project deck — no extra dependency required. */
-(function(){
- const deck=document.getElementById('projectDeck');
- if(!deck)return;
- const cards=[...deck.querySelectorAll('.project')];
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- cards.forEach((card,i)=>{
-   card.classList.remove('tilt','wipe-l','wipe-r','wipe-u','rv-r');
-   const info=card.querySelector('.info');
-   if(info&&!info.querySelector('.project-links')){
-     const actions=document.createElement('div');actions.className='project-links';
-     actions.innerHTML='<a class="project-action primary" href="#contact" aria-label="Ask about a live demo for '+(card.querySelector('h3')?.textContent||'this project')+'">Live Demo ↗</a><a class="project-action" href="https://github.com/ainamaryam1119-ai?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub Repositories ↗</a>';
-     info.append(actions);
-   }
- });
- let modal;
- function openDetails(card){
-   if(!modal){
-     modal=document.createElement('div');modal.className='project-detail';modal.innerHTML='<div class="project-detail-panel" role="dialog" aria-modal="true" aria-labelledby="projectDetailTitle"><button class="project-detail-close" type="button" aria-label="Close project details">×</button><div class="project-detail-content"></div></div>';document.body.append(modal);
-     modal.addEventListener('click',e=>{if(e.target===modal)closeDetails()});
-     modal.querySelector('.project-detail-close').addEventListener('click',closeDetails);
-   }
-   const source=card.querySelector('.info'),content=modal.querySelector('.project-detail-content');
-   content.innerHTML='<h3 id="projectDetailTitle"></h3><p></p><div class="tags"></div><div class="project-links"></div>';
-   content.querySelector('h3').textContent=source.querySelector('h3')?.textContent||'Project';
-   content.querySelector('p').textContent=source.querySelector('p')?.textContent||'';
-   const tags=source.querySelector('.tags');if(tags)content.querySelector('.tags').innerHTML=tags.innerHTML;
-   const links=source.querySelector('.project-links');if(links)content.querySelector('.project-links').innerHTML=links.innerHTML;
-   modal.classList.add('open');document.body.classList.add('project-modal-open');modal.querySelector('.project-detail-close').focus();
- }
- function closeDetails(){if(!modal)return;modal.classList.remove('open');document.body.classList.remove('project-modal-open')}
- cards.forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('a,button')||e.target.closest('.art'))return;openDetails(card)}));
- document.addEventListener('keydown',e=>{if(modal?.classList.contains('open')&&e.key==='Escape')closeDetails()});
- if(reduced)deck.classList.add('reduced-motion');
-})();
 </script>
 </body>
 </html>
