@@ -190,7 +190,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .flow{position:relative}.flow::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--a),var(--b))}.art.run:not(.fade) .flow::before{animation:aiProg 10.6s linear forwards}@keyframes aiProg{to{width:100%}}
 .art{align-items:stretch}.stage3d,.flow{align-self:stretch;width:100%}
 
-/* Interactive 3D project deck */
+/* Interactive 3D project deck */\n/* Overlap-first composition: cards share one centre and reveal only their edges. */
+.project-deck{isolation:isolate}
+.project-deck .project{backface-visibility:hidden;transform-origin:50% 55%}
+.project-deck .project:not(.is-active){box-shadow:0 18px 48px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.08)}
+.project-deck .project.is-active{box-shadow:0 0 0 1px rgba(103,190,255,.24),0 34px 100px rgba(20,110,210,.3),inset 0 1px rgba(255,255,255,.16)}
+@media(max-width:700px){
+ .project-deck .project{width:min(86vw,440px)}
+}
+
 #projects{overflow:visible;isolation:isolate}
 .project-deck-shell{position:relative;margin:2rem auto 0;max-width:980px;perspective:1600px;--deck-blue:#56b9ff}
 .deck-topline{display:flex;justify-content:space-between;gap:1rem;padding:0 1rem .8rem;color:var(--b);font:600 .68rem var(--mono);letter-spacing:.16em}
@@ -547,14 +555,16 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
      const abs=Math.abs(offset),isActive=offset===0;
      card.classList.toggle('is-active',isActive);
      card.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'Project')+(isActive?', selected':''));
-     card.style.setProperty('--dx',(offset* (innerWidth<700?42:104))+'px');
-     card.style.setProperty('--dy',(abs*18)+'px');
-     card.style.setProperty('--dz',(isActive?80:-abs*105)+'px');
-     card.style.setProperty('--ry',((offset===0?0:offset>0?-13:13))+'deg');
-     card.style.setProperty('--rx',(isActive?-2:abs*1.5)+'deg');
-     card.style.setProperty('--rz',(offset*1.1)+'deg');
-     card.style.setProperty('--scale',(isActive?1:Math.max(.76,1-abs*.085)));
-     card.style.setProperty('--opacity',(abs>2?.08:1-abs*.17));
+     /* Keep the cards tightly overlapped like a physical floating deck:
+        only a narrow slice of each neighbouring card should peek out. */
+     card.style.setProperty('--dx',(offset*(innerWidth<700?27:76))+'px');
+     card.style.setProperty('--dy',(abs*(innerWidth<700?17:23))+'px');
+     card.style.setProperty('--dz',(isActive?115:-abs*82)+'px');
+     card.style.setProperty('--ry',(offset===0?0:(offset>0?-9:9))+'deg');
+     card.style.setProperty('--rx',(isActive?-3:abs*2)+'deg');
+     card.style.setProperty('--rz',(offset*(innerWidth<700?1.7:2.4))+'deg');
+     card.style.setProperty('--scale',(isActive?1:Math.max(.79,1-abs*.065)));
+     card.style.setProperty('--opacity',(abs>2?.12:1-abs*.13));
      card.style.setProperty('--z',String(20-abs));
      card.style.pointerEvents=abs>2?'none':'auto';
      card.tabIndex=isActive?0:-1;
