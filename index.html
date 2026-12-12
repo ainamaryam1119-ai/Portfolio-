@@ -551,8 +551,8 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
      /* Fan the cards just enough to expose real corners and side edges.
         All six projects stay visible as one compact, centred physical deck. */
      const mobile=innerWidth<700;
-     const fan=abs===1?(mobile?28:48):abs===2?(mobile?40:70):(mobile?49:86);
-     const vertical=(offset===0?0:(offset%2===0?1:-1)*(abs===1?(mobile?13:19):abs===2?(mobile?21:29):(mobile?27:37)));
+     const fan=abs===1?(mobile?62:88):abs===2?(mobile?84:122):(mobile?102:150);
+     const vertical=(offset===0?0:(offset%2===0?1:-1)*(abs===1?(mobile?27:34):abs===2?(mobile?43:54):(mobile?56:70)));
      card.style.setProperty('--dx',(offset===0?0:Math.sign(offset)*fan)+'px');
      card.style.setProperty('--dy',vertical+'px');
      card.style.setProperty('--dz',(isActive?105:-abs*62)+'px');
