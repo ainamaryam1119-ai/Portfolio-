@@ -199,13 +199,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  .project-deck .project{width:min(86vw,440px)}
 }
 
-#projects{overflow:visible;isolation:isolate}
-.project-deck-shell{position:relative;margin:2rem auto 0;max-width:980px;perspective:1600px;--deck-blue:#56b9ff}
+#projects{overflow:hidden;isolation:isolate}
+#projects>.project-deck-shell{position:relative;width:min(100%,900px);margin:2rem auto 0;perspective:1800px;--deck-blue:#56b9ff;box-sizing:border-box}
 .deck-topline{display:flex;justify-content:space-between;gap:1rem;padding:0 1rem .8rem;color:var(--b);font:600 .68rem var(--mono);letter-spacing:.16em}
 .deck-hint{color:var(--mut)}
-.project-deck{position:relative;display:block!important;height:clamp(490px,58vw,590px);min-height:490px;perspective:1600px;transform-style:preserve-3d;touch-action:pan-y;cursor:grab;user-select:none}
-.project-deck.is-dragging{cursor:grabbing}
-.project-deck .project{position:absolute;left:50%;top:50%;width:min( min(78vw,520px), 88%);min-height:420px;max-width:520px;display:flex;flex-direction:column;overflow:hidden;transform-style:preserve-3d;transform:translate(-50%,-50%) translate3d(var(--dx,0px),var(--dy,0px),var(--dz,0px)) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) rotateZ(var(--rz,0deg)) scale(var(--scale,1));opacity:var(--opacity,1);z-index:var(--z,1);filter:drop-shadow(0 28px 42px rgba(0,0,0,.28));transition:transform .72s cubic-bezier(.2,.85,.2,1),opacity .55s ease,filter .55s ease,border-color .4s ease;will-change:transform}
+#projects .project-deck{position:relative;display:block!important;width:100%;height:clamp(510px,58vw,570px);min-height:510px;margin:0 auto;overflow:visible;perspective:1800px;transform-style:preserve-3d;touch-action:pan-y;cursor:grab;user-select:none}
+#projects .project-deck.is-dragging{cursor:grabbing}
+#projects .project-deck>.project{position:absolute;left:50%;top:50%;width:min(500px,88%);min-height:420px;max-width:500px;margin:0;display:flex;flex-direction:column;overflow:hidden;transform-style:preserve-3d;transform:translate3d(-50%,-50%,0) translate3d(var(--dx,0px),var(--dy,0px),var(--dz,0px)) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) rotateZ(var(--rz,0deg)) scale(var(--scale,1));transform-origin:50% 50%;opacity:var(--opacity,1);z-index:var(--z,1);filter:drop-shadow(0 28px 42px rgba(0,0,0,.28));transition:transform .78s cubic-bezier(.2,.85,.2,1),opacity .58s ease,filter .55s ease,border-color .4s ease;will-change:transform}
 .project-deck .project::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,rgba(89,190,255,.13),transparent 36%,rgba(103,109,255,.09));opacity:.9}
 .project-deck .project::after{content:attr(data-index);position:absolute;right:18px;top:16px;z-index:5;color:rgba(177,218,255,.65);font:600 .72rem var(--mono);letter-spacing:.12em}
 .project-deck .project.is-active{border-color:rgba(103,190,255,.72);box-shadow:0 0 0 1px rgba(86,185,255,.12),0 28px 90px rgba(20,110,210,.2),inset 0 1px rgba(255,255,255,.13)}
@@ -239,12 +239,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .project-detail-content .tags span{color:#d7eaff;border-color:rgba(125,190,255,.32)}
 body.project-modal-open{overflow:hidden}
 @media(max-width:700px){
- .project-deck{height:500px;min-height:500px}
- .project-deck .project{width:min(88vw,440px);min-height:420px}
- .project-deck .project .art{height:185px}
- .project-deck .project .info{padding:1.1rem 1.15rem}
- .project-deck .project .info h3{font-size:1.3rem}
- .deck-topline{font-size:.58rem;padding-inline:.25rem}
+ #projects .project-deck{height:500px;min-height:500px}
+ #projects .project-deck>.project{width:min(88vw,420px);min-height:420px}
+ #projects .project-deck .project .art{height:185px}
+ #projects .project-deck .project .info{padding:1.1rem 1.15rem}
+ #projects .project-deck .project .info h3{font-size:1.3rem}
+ #projects .deck-topline{font-size:.58rem;padding-inline:.25rem}
  .project-detail-content{padding:1.35rem}
 }
 @media(prefers-reduced-motion:reduce){
@@ -537,7 +537,10 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
  const cards=[...deck.querySelectorAll('.project')],prev=document.getElementById('projectPrev'),next=document.getElementById('projectNext'),count=document.querySelector('#projectPagination span:first-child');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let active=0,startX=0,startY=0,dragging=false,dragDelta=0;
+ /* The site's global reveal/tilt classes also write transform. Remove them
+    from deck cards so the centered 3D transform remains authoritative. */
  cards.forEach((card,i)=>{
+   card.classList.remove('rv','in','tilt','wipe-l','wipe-r','wipe-u','rv-r');
    card.dataset.index=String(i+1).padStart(2,'0');
    const info=card.querySelector('.info');
    if(info&&!info.querySelector('.project-links')){
@@ -557,15 +560,18 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
      card.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'Project')+(isActive?', selected':''));
      /* Keep the cards tightly overlapped like a physical floating deck:
         only a narrow slice of each neighbouring card should peek out. */
-     card.style.setProperty('--dx',(offset*(innerWidth<700?27:76))+'px');
-     card.style.setProperty('--dy',(abs*(innerWidth<700?17:23))+'px');
-     card.style.setProperty('--dz',(isActive?115:-abs*82)+'px');
-     card.style.setProperty('--ry',(offset===0?0:(offset>0?-9:9))+'deg');
-     card.style.setProperty('--rx',(isActive?-3:abs*2)+'deg');
-     card.style.setProperty('--rz',(offset*(innerWidth<700?1.7:2.4))+'deg');
-     card.style.setProperty('--scale',(isActive?1:Math.max(.79,1-abs*.065)));
-     card.style.setProperty('--opacity',(abs>2?.12:1-abs*.13));
-     card.style.setProperty('--z',String(20-abs));
+     const mobile=innerWidth<700;
+     /* Every card shares the same centre. Neighbours only peek out by a
+        small amount; depth, not large horizontal travel, creates the stack. */
+     card.style.setProperty('--dx',(offset*(mobile?19:30))+'px');
+     card.style.setProperty('--dy',(abs*(mobile?10:13))+'px');
+     card.style.setProperty('--dz',(isActive?105:-abs*92)+'px');
+     card.style.setProperty('--ry',(offset===0?0:(offset>0?-6:6))+'deg');
+     card.style.setProperty('--rx',(isActive?-2:abs*1.2)+'deg');
+     card.style.setProperty('--rz',(offset*(mobile?1.1:1.5))+'deg');
+     card.style.setProperty('--scale',(isActive?1:Math.max(.84,1-abs*.045)));
+     card.style.setProperty('--opacity',(abs>2?.08:1-abs*.12));
+     card.style.setProperty('--z',String(30-abs));
      card.style.pointerEvents=abs>2?'none':'auto';
      card.tabIndex=isActive?0:-1;
    });
