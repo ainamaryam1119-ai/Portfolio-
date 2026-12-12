@@ -203,19 +203,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #projects>.project-deck-shell{position:relative;width:min(100%,900px);margin:2rem auto 0;perspective:1800px;--deck-blue:#56b9ff;box-sizing:border-box}
 .deck-topline{display:flex;justify-content:space-between;gap:1rem;padding:0 1rem .8rem;color:var(--b);font:600 .68rem var(--mono);letter-spacing:.16em}
 .deck-hint{color:var(--mut)}
-.swipe-cue{width:max-content;max-width:calc(100% - 2rem);margin:0 auto .35rem;padding:.58rem 1rem;display:flex;align-items:center;justify-content:center;gap:.65rem;border:1px solid rgba(111,190,255,.34);border-radius:999px;background:linear-gradient(100deg,rgba(47,133,220,.16),rgba(118,100,255,.12));color:var(--b);font:700 .68rem var(--mono);letter-spacing:.08em;text-align:center;box-shadow:0 0 24px rgba(45,142,255,.1)}
-.swipe-cue-hand{display:inline-block;font-size:1.15rem;transform:rotate(90deg);animation:swipeCueMove 1.35s ease-in-out infinite}
-@keyframes swipeCueMove{0%,100%{translate:-5px 0;opacity:.65}50%{translate:6px 0;opacity:1}}
-@media(max-width:700px){.swipe-cue{font-size:.57rem;padding:.52rem .72rem;letter-spacing:.045em}.deck-topline{font-size:.58rem}}
-#projects .project-deck{position:relative;display:block!important;width:100%;height:clamp(510px,58vw,570px);min-height:510px;margin:0 auto;overflow:visible;perspective:1800px;transform-style:preserve-3d;touch-action:pan-y;cursor:grab;user-select:none}
-#projects .project-deck.is-dragging{cursor:grabbing}
-#projects .project-deck.is-dragging>.project{transition:none!important}
-#projects .project-deck>.project{ -webkit-user-drag:none }
-#projects .project-deck .project a{ -webkit-user-drag:auto }
-#projects .project-deck>.project{position:absolute;left:50%;top:50%;width:min(500px,88%);min-height:420px;max-width:500px;margin:0;display:flex;flex-direction:column;overflow:hidden;transform-style:preserve-3d;transform:translate3d(-50%,-50%,0) translate3d(var(--drag-x,0px),var(--dy,0px),var(--dz,0px)) translate3d(var(--dx,0px),0,0) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) rotateZ(var(--rz,0deg)) scale(var(--scale,1));transform-origin:50% 50%;opacity:var(--opacity,1);z-index:var(--z,1);filter:drop-shadow(0 28px 42px rgba(0,0,0,.28));transition:transform .78s cubic-bezier(.2,.85,.2,1),opacity .58s ease,filter .55s ease,border-color .4s ease;will-change:transform}
+#projects .project-deck{position:relative;display:block!important;width:100%;height:auto;min-height:0;margin:0 auto;overflow:visible;perspective:1800px;transform-style:preserve-3d;touch-action:pan-y;user-select:auto}
+#projects .project-deck>.project{position:sticky;top:12vh;width:min(500px,88%);min-height:420px;max-width:500px;margin:0 auto 30vh;display:flex;flex-direction:column;overflow:hidden;transform-style:preserve-3d;transform:translate3d(0,var(--enter-y,58px),var(--enter-z,-45px)) rotateX(var(--enter-rx,5deg)) scale(var(--enter-scale,.94));transform-origin:50% 50%;opacity:var(--enter-opacity,.45);z-index:var(--scroll-z,1);filter:drop-shadow(0 28px 42px rgba(0,0,0,.28));transition:transform .22s ease-out,opacity .22s ease-out,filter .4s ease,border-color .4s ease;will-change:transform,opacity}
+#projects .project-deck>.project:last-child{margin-bottom:8vh}
 .project-deck .project::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,rgba(89,190,255,.13),transparent 36%,rgba(103,109,255,.09));opacity:.9}
 .project-deck .project.is-active{border-color:rgba(103,190,255,.72);box-shadow:0 0 0 1px rgba(86,185,255,.12),0 28px 90px rgba(20,110,210,.2),inset 0 1px rgba(255,255,255,.13)}
-.project-deck .project:not(.is-active){cursor:pointer}
 .project-deck .project .art{height:220px;flex:none;border-bottom:1px solid rgba(112,181,255,.2);background:radial-gradient(ellipse at 50% 0%,rgba(45,139,255,.24),transparent 70%),linear-gradient(145deg,rgba(12,27,59,.98),rgba(8,15,37,.98))}
 .project-deck .project .info{padding:1.45rem 1.6rem 1.5rem;display:flex;flex-direction:column;flex:1;background:linear-gradient(145deg,rgba(15,31,65,.95),rgba(9,17,42,.96))}
 .project-deck .project .info h3{font-size:1.55rem;color:#f1f7ff;margin-bottom:.65rem}
@@ -227,6 +219,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .project-action:hover{transform:translateY(-2px);background:rgba(54,148,235,.32);border-color:#79c8ff}
 .project-action.primary{background:linear-gradient(120deg,#267bd1,#36a9df);border-color:transparent;color:#06172b}
 .deck-footnote{text-align:center;color:var(--mut);font-size:.82rem;margin:1rem 0 0}
+@media(max-width:700px){
+ #projects .project-deck>.project{top:10vh;width:min(92vw,420px);min-height:400px;margin-bottom:24vh}
+ #projects .project-deck>.project:last-child{margin-bottom:6vh}
+ #projects .project-deck .project .art{height:185px}
+ #projects .project-deck .project .info{padding:1.1rem 1.15rem}
+ #projects .project-deck .project .info h3{font-size:1.3rem}
+ #projects .deck-topline{font-size:.58rem;padding-inline:.25rem}
+ .project-detail-content{padding:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-deck .project,.project-detail,.project-detail-panel,.project-action{transition:none!important}
+}
 .project-detail{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:1.2rem;background:rgba(3,8,22,.78);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .project-detail.open{opacity:1;visibility:visible}
 .project-detail-panel{position:relative;width:min(720px,100%);max-height:min(86vh,820px);overflow:auto;border:1px solid rgba(112,190,255,.42);border-radius:24px;background:linear-gradient(145deg,#142b52,#09142e 72%);box-shadow:0 35px 120px rgba(0,0,0,.55),0 0 70px rgba(44,145,240,.15);transform:translateY(22px) scale(.97);transition:transform .45s cubic-bezier(.2,.85,.2,1)}
@@ -331,8 +335,7 @@ body.project-modal-open{overflow:hidden}
   <h2 class="rv">Projects</h2>
   <p class="sub rv">Selected work. Repositories and results are added as each project grows.</p>
   <div class="project-deck-shell" aria-label="Interactive project showcase">
-    <div class="deck-topline"><span>PROJECT COLLECTION</span><span class="deck-hint">6 PROJECTS TO EXPLORE</span></div>
-    <div class="swipe-cue" aria-label="Swipe the front card to discover more projects"><span class="swipe-cue-hand" aria-hidden="true">☝</span><span>SWIPE THE CARD TO DISCOVER MORE PROJECTS</span></div>
+    <div class="deck-topline"><span>PROJECT COLLECTION</span><span class="deck-hint">SCROLL TO EXPLORE</span></div>
     <div class="projects project-deck" id="projectDeck">
     <article class="project glass rv tilt">
       <div class="art" tabindex="0" role="button" aria-label="Replay AI learning journey: data, training, learning curves animation"><svg class="pv" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="AI learning journey: data, training, learning curves"><rect x="14" y="4" width="292" height="142" rx="10" style="fill:var(--bg);fill-opacity:.85;stroke:var(--line)"/><circle cx="28" cy="15" r="2.8" style="fill:var(--c)"/><circle cx="38" cy="15" r="2.8" style="fill:var(--a)"/><circle cx="48" cy="15" r="2.8" style="fill:var(--b)"/><path d="M14 26H306" style="stroke:var(--line)"/><circle class="k1" cx="34" cy="50" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.0s"/><circle class="k1" cx="52" cy="66" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.07s"/><circle class="k1" cx="44" cy="88" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.14s"/><circle class="k1" cx="68" cy="56" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.21000000000000002s"/><circle class="k1" cx="76" cy="80" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.28s"/><circle class="k1" cx="60" cy="104" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.35000000000000003s"/><circle class="k1" cx="92" cy="70" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.42000000000000004s"/><circle class="k1" cx="96" cy="96" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.49000000000000005s"/><circle class="k1" cx="40" cy="112" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.56s"/><text class="k1" x="66" y="130" text-anchor="middle" style="font:600 7.5px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Dataset</text><path class="k2 dr" pathLength="1" d="M104 82L126 82M121 78l5 4-5 4" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--mut);stroke-opacity:1;transition-delay:0s"/><rect class="k2" x="132" y="58" width="52" height="48" rx="10" style="fill:var(--a);fill-opacity:.14;stroke:var(--a);transition-delay:0s"/><circle class="k2 pl" cx="148" cy="72" r="3" style="fill:var(--a);opacity:1;transition-delay:0s"/><circle class="k2 pl" cx="148" cy="92" r="3" style="fill:var(--a);opacity:1;transition-delay:0.2s"/><circle class="k2 pl" cx="168" cy="82" r="3" style="fill:var(--a);opacity:1;transition-delay:0.4s"/><rect class="k2 gx" x="140" y="98" width="36" height="3" rx="1.5" style="fill:var(--b);opacity:1;;transition-delay:0s"/><text class="k2" x="158" y="118" text-anchor="middle" style="font:600 7.5px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Model</text><path class="k3 dr" pathLength="1" d="M188 82L206 82M201 78l5 4-5 4" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--mut);stroke-opacity:1;transition-delay:0s"/><path class="k3 dr" pathLength="1" d="M214 40V116H296" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--line);stroke-opacity:1;transition-delay:0.1s"/><path class="k3 dr" pathLength="1" d="M218 50C236 54 248 86 266 96S288 104 294 106" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--a);stroke-opacity:1;transition-delay:0.2s"/><path class="k3 dr" pathLength="1" d="M218 110C236 106 250 78 266 66S288 56 294 52" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--b);stroke-opacity:1;transition-delay:0.5s"/><text class="k3" x="255" y="132" text-anchor="middle" style="font:600 7px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Loss ↓ · Accuracy ↑</text></svg><div class="flow"><span class="fl1">Data</span><i></i><span class="fl2">Training</span><i></i><span class="fl3">Curves</span></div></div>
@@ -361,7 +364,7 @@ body.project-modal-open{overflow:hidden}
   </div>
 </section>
 
-    <p class="deck-footnote">Grab the front card and swipe left or right to reveal the next project.</p>
+    <p class="deck-footnote">Scroll down to bring each project into focus.</p>
   </div>
 </section>
 
@@ -532,9 +535,6 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
  if(!deck)return;
  const cards=[...deck.querySelectorAll('.project')];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let active=0,startX=0,startY=0,dragging=false,dragDelta=0,lastX=0,lastTime=0,dragVelocity=0,suppressClick=false,wheelLocked=false;
- /* The site's global reveal/tilt classes also write transform. Remove them
-    from deck cards so the centered 3D transform remains authoritative. */
  cards.forEach((card,i)=>{
    card.classList.remove('rv','in','tilt','wipe-l','wipe-r','wipe-u','rv-r');
    const info=card.querySelector('.info');
@@ -544,40 +544,37 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
      info.append(actions);
    }
  });
- const layout=()=>{
-   const n=cards.length;
+ const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
+ let scrollTick=false;
+ const updateProjectScroll=()=>{
+   const vh=window.innerHeight||800;
+   let nearest=0,nearestDistance=Infinity;
    cards.forEach((card,i)=>{
-     let offset=i-active;
-     if(offset>n/2)offset-=n;
-     if(offset< -n/2)offset+=n;
-     const abs=Math.abs(offset),isActive=offset===0;
-     card.classList.toggle('is-active',isActive);
-     card.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'Project')+(isActive?', selected':''));
-     /* Fan the cards just enough to expose real corners and side edges.
-        All six projects stay visible as one compact, centred physical deck. */
-     const mobile=innerWidth<700;
-     const fan=abs===1?(mobile?62:88):abs===2?(mobile?84:122):(mobile?102:150);
-     const vertical=(offset===0?0:(offset%2===0?1:-1)*(abs===1?(mobile?27:34):abs===2?(mobile?43:54):(mobile?56:70)));
-     card.style.setProperty('--dx',(offset===0?0:Math.sign(offset)*fan)+'px');
-     card.style.setProperty('--dy',vertical+'px');
-     card.style.setProperty('--dz',(isActive?105:-abs*62)+'px');
-     card.style.setProperty('--ry',(offset===0?0:(offset>0?-5.5:5.5))+'deg');
-     card.style.setProperty('--rx',(isActive?-2:abs*.8)+'deg');
-     card.style.setProperty('--rz',(offset*(mobile?1.3:1.7))+'deg');
-     card.style.setProperty('--scale',(isActive?1:Math.max(.86,1-abs*.035)));
-     card.style.setProperty('--opacity',(abs<=3?1:.12));
-     card.style.setProperty('--z',String(40-abs));
-     card.style.pointerEvents=abs>3?'none':'auto';
-     card.tabIndex=isActive?0:-1;
+     const rect=card.getBoundingClientRect();
+     const target=vh*.12;
+     const progress=clamp((vh*.88-rect.top)/(vh*.76),0,1);
+     card.style.setProperty('--enter-y',((1-progress)*(reduced?0:58))+'px');
+     card.style.setProperty('--enter-z',((1-progress)*(reduced?0:-45))+'px');
+     card.style.setProperty('--enter-rx',((1-progress)*(reduced?0:5))+'deg');
+     card.style.setProperty('--enter-scale',(0.94+progress*.06).toFixed(3));
+     card.style.setProperty('--enter-opacity',(0.45+progress*.55).toFixed(3));
+     card.style.setProperty('--scroll-z',String(20+i));
+     const distance=Math.abs(rect.top-target);
+     if(distance<nearestDistance){nearestDistance=distance;nearest=i}
+     card.classList.toggle('is-active',progress>.82);
+     card.tabIndex=progress>.82?0:-1;
+     card.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'Project')+(progress>.82?', in focus':''));
    });
+   scrollTick=false;
  };
- const go=step=>{active=(active+step+cards.length)%cards.length;layout()};
- cards.forEach((card,i)=>card.addEventListener('click',e=>{
-   if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;return}
-   if(e.target.closest('.project-action')||e.target.closest('.art'))return;
-   active=i;layout();openDetails(card);
- }));
- let modal;
+ const requestProjectUpdate=()=>{
+   if(scrollTick)return;
+   scrollTick=true;
+   requestAnimationFrame(updateProjectScroll);
+ };
+ window.addEventListener('scroll',requestProjectUpdate,{passive:true});
+ window.addEventListener('resize',requestProjectUpdate,{passive:true});
+  let modal;
  function openDetails(card){
    if(!modal){
      modal=document.createElement('div');modal.className='project-detail';modal.innerHTML='<div class="project-detail-panel" role="dialog" aria-modal="true" aria-labelledby="projectDetailTitle"><button class="project-detail-close" type="button" aria-label="Close project details">×</button><div class="project-detail-content"></div></div>';document.body.append(modal);
@@ -593,42 +590,8 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
    modal.classList.add('open');document.body.classList.add('project-modal-open');modal.querySelector('.project-detail-close').focus();
  }
  function closeDetails(){if(!modal)return;modal.classList.remove('open');document.body.classList.remove('project-modal-open')}
- document.addEventListener('keydown',e=>{if(modal?.classList.contains('open')){if(e.key==='Escape')closeDetails();return}if(document.activeElement?.closest('#projects')){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}});
- deck.addEventListener('pointerdown',e=>{
-   if(e.button!==undefined&&e.button!==0)return;
-   if(e.target.closest('a,button,input,textarea,select'))return;
-   startX=lastX=e.clientX;startY=e.clientY;lastTime=performance.now();dragDelta=0;dragVelocity=0;dragging=true;
-   deck.classList.add('is-dragging');deck.setPointerCapture?.(e.pointerId);
- });
- deck.addEventListener('pointermove',e=>{
-   if(!dragging)return;
-   const now=performance.now(),dt=Math.max(1,now-lastTime);
-   dragDelta=e.clientX-startX;dragVelocity=(e.clientX-lastX)/dt;lastX=e.clientX;lastTime=now;
-   const y=e.clientY-startY,card=cards[active];
-   if(Math.abs(y)>Math.abs(dragDelta)*1.35&&Math.abs(dragDelta)<12)return;
-   card.style.setProperty('--drag-x',dragDelta+'px');
-   card.style.setProperty('--ry',(dragDelta*.045)+'deg');
-   card.style.setProperty('--rz',(dragDelta*.012)+'deg');
-   card.style.setProperty('--rx',(-2-y*.018)+'deg');
- });
- const endDrag=()=>{
-   if(!dragging)return;
-   dragging=false;deck.classList.remove('is-dragging');
-   const moved=Math.abs(dragDelta)>55||Math.abs(dragVelocity)>.55&&Math.abs(dragDelta)>22;
-   if(moved){suppressClick=true;go(dragDelta<0||dragVelocity<-.55?1:-1)}
-   else layout();
-   cards.forEach(card=>{card.style.removeProperty('--drag-x')});
-   if(moved)requestAnimationFrame(()=>requestAnimationFrame(()=>{suppressClick=false}));
- };
- deck.addEventListener('pointerup',endDrag);deck.addEventListener('pointercancel',endDrag);deck.addEventListener('lostpointercapture',endDrag);
- /* Horizontal trackpad swipes navigate the deck without hijacking vertical page scroll. */
- deck.addEventListener('wheel',e=>{
-   const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.15;
-   if(!horizontal||wheelLocked)return;
-   e.preventDefault();wheelLocked=true;go(e.deltaX>0?1:-1);
-   setTimeout(()=>{wheelLocked=false},420);
- },{passive:false});
- layout();
+ updateProjectScroll();
+ document.addEventListener('keydown',e=>{if(modal?.classList.contains('open')&&e.key==='Escape')closeDetails()});
  if(reduced)deck.classList.add('reduced-motion');
 })();
 </script>
