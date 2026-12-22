@@ -194,7 +194,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .ai-network-scene{position:relative;isolation:isolate;width:100%;max-width:560px;height:430px;margin:1.1rem auto 0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;touch-action:pan-y;cursor:grab;perspective:1100px;transform-style:preserve-3d;animation:networkFloat 6s ease-in-out infinite;filter:drop-shadow(0 22px 28px color-mix(in srgb,var(--a) 20%,transparent))}
 .ai-network-scene:active{cursor:grabbing;animation-play-state:paused}@keyframes networkFloat{0%,100%{transform:translate3d(0,0,0) rotateX(0deg)}50%{transform:translate3d(0,-13px,24px) rotateX(2deg)}}
 
-#aiNetwork3D{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#aiNetwork3D{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;}
 .network-label{position:absolute;z-index:2;left:20px;right:20px;display:flex;justify-content:space-between;gap:10px;font:600 .62rem var(--mono,ui-monospace,monospace);letter-spacing:.12em;color:var(--mut);pointer-events:none}
 .network-label-top{top:12px;left:8%;right:8%;text-shadow:0 0 14px color-mix(in srgb,var(--a) 55%,transparent)}.network-label-top span{color:var(--b)}.network-label-bottom{bottom:8px;justify-content:center;gap:9px;text-shadow:0 0 14px color-mix(in srgb,var(--a) 55%,transparent)}.network-label-bottom i{font-style:normal;color:var(--b)}
 .network-hint{position:absolute;z-index:2;right:20px;top:48px;font:500 .55rem var(--mono,ui-monospace,monospace);letter-spacing:.12em;color:var(--mut);opacity:.7;pointer-events:none}
@@ -522,6 +522,7 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
  }
  let w=0,h=0,dpr=1,rotX=-.12,rotY=.25,targetX=rotX,targetY=rotY;
  let dragging=false,lastX=0,lastY=0,raf=0,visible=true,tick=0;
+ let activePointer=null,gesture='idle',startX=0,startY=0,velocityX=0,velocityY=0,lastMoveTime=0;
  const style=()=>getComputedStyle(document.documentElement);
  const colors=()=>({a:style().getPropertyValue('--a').trim()||'#b9a7ff',b:style().getPropertyValue('--b').trim()||'#7ef0d0',fg:style().getPropertyValue('--fg').trim()||'#e9ecff'});
  function resize(){
@@ -597,9 +598,43 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
  }
  function start(){if(!raf&&visible)frame()}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
- host.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;host.setPointerCapture(e.pointerId)});
- host.addEventListener('pointermove',e=>{if(!dragging)return;targetY+=(e.clientX-lastX)*.008;targetX+=(e.clientY-lastY)*.008;targetX=Math.max(-1.15,Math.min(1.15,targetX));lastX=e.clientX;lastY=e.clientY});
- const release=()=>{dragging=false};host.addEventListener('pointerup',release);host.addEventListener('pointercancel',release);
+ // Gesture policy: native vertical scrolling wins; horizontal movement rotates the network.
+ // Do not capture touch pointers until a horizontal gesture is positively identified.
+ host.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary|| (e.pointerType==='mouse'&&e.button!==0))return;
+   activePointer=e.pointerId;gesture=e.pointerType==='mouse'?'rotate-pending':'pending';
+   startX=lastX=e.clientX;startY=lastY=e.clientY;velocityX=velocityY=0;lastMoveTime=performance.now();
+   if(e.pointerType==='mouse'){dragging=true;host.setPointerCapture(e.pointerId)}
+ });
+ host.addEventListener('pointermove',e=>{
+   if(e.pointerId!==activePointer)return;
+   const dx=e.clientX-startX,dy=e.clientY-startY;
+   if(gesture==='pending'){
+     if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;
+     if(Math.abs(dy)>Math.abs(dx)*1.15){gesture='scroll';dragging=false;return}
+     if(Math.abs(dx)>Math.abs(dy)*1.15){
+       gesture='rotate';dragging=true;
+       try{host.setPointerCapture(e.pointerId)}catch(_){}
+     }else return;
+   }
+   if(gesture!=='rotate'&&gesture!=='rotate-pending')return;
+   const now=performance.now(),dt=Math.max(8,now-lastMoveTime);
+   const mx=e.clientX-lastX,my=e.clientY-lastY;
+   targetY+=mx*.008;targetX=Math.max(-1.15,Math.min(1.15,targetX+my*.008));
+   velocityX=(mx/dt)*.16;velocityY=(my/dt)*.16;
+   lastX=e.clientX;lastY=e.clientY;lastMoveTime=now;
+ });
+ const release=e=>{
+   if(e&&activePointer!==null&&e.pointerId!==activePointer)return;
+   if(gesture==='rotate'||gesture==='rotate-pending'){
+     targetY+=Math.max(-.12,Math.min(.12,velocityX));
+     targetX=Math.max(-1.15,Math.min(1.15,targetX+Math.max(-.08,Math.min(.08,velocityY))));
+   }
+   dragging=false;activePointer=null;gesture='idle';
+ };
+ host.addEventListener('pointerup',release);
+ host.addEventListener('pointercancel',release);
+ host.addEventListener('lostpointercapture',release);
  host.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')targetY-=.15;if(e.key==='ArrowRight')targetY+=.15;if(e.key==='ArrowUp')targetX-=.15;if(e.key==='ArrowDown')targetX+=.15});
  host.tabIndex=0;
  if('ResizeObserver' in window){const ro=new ResizeObserver(resize);ro.observe(host)}else addEventListener('resize',resize);
