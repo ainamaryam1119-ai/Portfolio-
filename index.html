@@ -201,6 +201,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:860px){.ai-network-scene{max-width:480px;height:350px;margin-inline:auto}}
 @media(max-width:520px){.ai-network-scene{height:310px;max-width:100%;border-radius:0}.network-label{left:5%;right:5%;font-size:.52rem}.network-hint{right:7%;top:42px;font-size:.48rem}}
 @media(prefers-reduced-motion:reduce){.ai-network-scene{cursor:default}}
+
+/* Remove the green section counter labels while keeping the original heading underline */
+main>section:not(.hero) h2::before{content:none!important;display:none!important}
+
 </style>
 </head>
 <body>
