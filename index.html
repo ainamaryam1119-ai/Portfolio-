@@ -7,7 +7,7 @@
 <title>Aina Liaqat | AI Engineer &amp; Entrepreneur</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#050b1c;--fg:#f2f6ff;--mut:#a6b4d1;--card:rgba(12,28,62,.62);--line:rgba(91,151,255,.24);--a:#7c8cff;--b:#36d9f5;--c:#b18cff;--ink:#050b1c}
 :root[data-theme=light]{--bg:#f3f1ff;--fg:#14183a;--mut:#555b86;--card:rgba(255,255,255,.7);--line:rgba(80,60,160,.18);--a:#6a4be0;--b:#0f9d82;--c:#d9642b;--ink:#fff}
@@ -236,6 +236,59 @@ main>section:not(.hero) h2::after{display:block;width:76px;height:3px;margin-top
 .footer{border-top-color:rgba(91,151,255,.2)}
 @media(max-width:860px){h1{font-size:clamp(2.7rem,10vw,4.4rem)}h2{font-size:clamp(2rem,8vw,3rem)}.hero{gap:1rem}.nav-links{font-size:.72rem}}
 @media(max-width:520px){h1{font-size:clamp(2.5rem,11vw,3.5rem)}.status{font-size:.62rem;letter-spacing:.07em}.hero-intro{font-size:.98rem;line-height:1.75}.lead{font-size:1.25rem}}
+
+
+/* Premium editorial typography layer */
+:root{--editorial-serif:'Playfair Display',Georgia,serif;--editorial-sans:'Inter',system-ui,sans-serif}
+body{font-family:var(--editorial-sans);font-size:1rem;line-height:1.72;letter-spacing:-.012em}
+h1,h2,h3,.brand{font-family:'Space Grotesk',var(--editorial-sans),sans-serif}
+h1{font-size:clamp(3.05rem,7.1vw,6.15rem);line-height:.99;letter-spacing:-.075em;font-weight:700;max-width:12ch;text-wrap:balance}
+h1 .g span,.gradient-text{background:linear-gradient(105deg,var(--b) 0%,var(--a) 54%,var(--c) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-intro{font-size:clamp(1rem,1.35vw,1.14rem);line-height:1.85;max-width:54ch;letter-spacing:-.018em}
+section{padding:clamp(4.5rem,8vw,7.5rem) 0}
+main>section:not(.hero) h2{font-size:clamp(2.35rem,5vw,4.15rem);line-height:1.02;letter-spacing:-.065em;max-width:16ch;text-wrap:balance;gap:.65rem}
+main>section:not(.hero) h2::before{content:attr(data-kicker);font:600 .68rem/1.4 var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--b);opacity:.9}
+main>section:not(.hero) h2::after{width:clamp(48px,7vw,76px);height:2px;margin-top:.55rem}
+.sub{font-size:1.02rem;line-height:1.85;max-width:62ch;color:var(--mut)}
+#about .lead{font:500 clamp(1.35rem,2.2vw,1.8rem)/1.4 var(--editorial-serif);letter-spacing:-.025em}
+#about .prose p:not(.lead){font-size:1rem;line-height:1.9}
+#about .prose.glass{border-radius:4px 24px 4px 24px;padding:clamp(1.4rem,3vw,2.5rem)!important}
+.status,.typed-line,.network-label,.network-hint{letter-spacing:.09em}
+.button{border-radius:5px;letter-spacing:.015em}
+.button-primary{box-shadow:0 12px 34px -18px var(--b)}
+/* Project showcases: editorial rhythm instead of a uniform card grid */
+#projects .projects{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1rem,2.2vw,1.8rem);align-items:stretch}
+#projects .project{grid-column:span 6;border-radius:5px 22px 5px 22px;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--card) 95%,transparent),color-mix(in srgb,var(--bg) 82%,transparent));border:1px solid var(--line)}
+#projects .project:nth-child(4n+1){grid-column:span 7}
+#projects .project:nth-child(4n+2){grid-column:span 5}
+#projects .project:nth-child(4n+3){grid-column:span 5}
+#projects .project:nth-child(4n+4){grid-column:span 7}
+#projects .art{height:clamp(180px,22vw,270px);border-bottom:1px solid var(--line)}
+#projects .info{padding:clamp(1.25rem,2.3vw,2rem)}
+#projects .info h3{font-size:clamp(1.35rem,2.3vw,1.9rem);letter-spacing:-.045em}
+#projects .info p{font-size:.98rem;line-height:1.8;max-width:58ch}
+#projects .tags span{border-radius:3px;font-family:var(--mono);font-size:.72rem;letter-spacing:.015em}
+#education .timeline li{border-radius:4px 18px 4px 18px}
+#skills .skill{border-radius:4px 16px 4px 16px}
+#approach .step,#goals .goal{border-radius:4px 18px 4px 18px}
+#contact .contact-panel{border-radius:4px 26px 4px 26px}
+#contact h2{font-size:clamp(2.4rem,5vw,4.2rem);letter-spacing:-.065em}
+#contact .contact-panel p{font-size:1.02rem;line-height:1.85;max-width:48ch}
+.footer{letter-spacing:.01em}
+@media(max-width:860px){
+ h1{font-size:clamp(2.8rem,10vw,4.7rem);max-width:13ch}
+ main>section:not(.hero) h2{font-size:clamp(2.2rem,8vw,3.4rem)}
+ #projects .projects{grid-template-columns:1fr}
+ #projects .project,#projects .project:nth-child(n){grid-column:1}
+ #projects .art{height:210px}
+}
+@media(max-width:520px){
+ body{font-size:.96rem}
+ h1{font-size:clamp(2.55rem,11vw,3.55rem);letter-spacing:-.07em}
+ .hero-intro{font-size:.98rem;line-height:1.75}
+ main>section:not(.hero) h2{font-size:2.35rem}
+ #projects .art{height:185px}
+}
 
 </style>
 </head>
