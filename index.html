@@ -191,16 +191,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .art{align-items:stretch}.stage3d,.flow{align-self:stretch;width:100%}
 
 /* Interactive 3D AI network — tuned to the portfolio's violet/mint palette */
-.ai-network-scene{position:relative;isolation:isolate;width:100%;max-width:470px;height:350px;margin:1.6rem auto 0;overflow:hidden;border:1px solid color-mix(in srgb,var(--a) 38%,var(--line));border-radius:28px;background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--a) 23%,transparent),transparent 55%),radial-gradient(ellipse at 18% 18%,color-mix(in srgb,var(--b) 12%,transparent),transparent 48%),linear-gradient(145deg,color-mix(in srgb,var(--card) 94%,var(--bg)),color-mix(in srgb,var(--bg) 91%,transparent));box-shadow:inset 0 0 70px color-mix(in srgb,var(--a) 12%,transparent),0 26px 70px -34px color-mix(in srgb,var(--a) 65%,transparent);touch-action:pan-y;cursor:grab;transform:translateZ(0)}
-.ai-network-scene:active{cursor:grabbing}
-.ai-network-scene::before,.ai-network-scene::after{content:"";position:absolute;inset:13px;border:1px solid color-mix(in srgb,var(--a) 16%,transparent);border-radius:18px;pointer-events:none}
-.ai-network-scene::after{inset:24px;border-style:dashed;opacity:.45}
+.ai-network-scene{position:relative;isolation:isolate;width:100%;max-width:560px;height:430px;margin:1.1rem auto 0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;touch-action:pan-y;cursor:grab;perspective:1100px;transform-style:preserve-3d;animation:networkFloat 6s ease-in-out infinite;filter:drop-shadow(0 22px 28px color-mix(in srgb,var(--a) 20%,transparent))}
+.ai-network-scene:active{cursor:grabbing;animation-play-state:paused}@keyframes networkFloat{0%,100%{transform:translate3d(0,0,0) rotateX(0deg)}50%{transform:translate3d(0,-13px,24px) rotateX(2deg)}}
+
 #aiNetwork3D{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .network-label{position:absolute;z-index:2;left:20px;right:20px;display:flex;justify-content:space-between;gap:10px;font:600 .62rem var(--mono,ui-monospace,monospace);letter-spacing:.12em;color:var(--mut);pointer-events:none}
-.network-label-top{top:18px}.network-label-top span{color:var(--b)}.network-label-bottom{bottom:18px;justify-content:center;gap:9px}.network-label-bottom i{font-style:normal;color:var(--b)}
+.network-label-top{top:12px;left:8%;right:8%;text-shadow:0 0 14px color-mix(in srgb,var(--a) 55%,transparent)}.network-label-top span{color:var(--b)}.network-label-bottom{bottom:8px;justify-content:center;gap:9px;text-shadow:0 0 14px color-mix(in srgb,var(--a) 55%,transparent)}.network-label-bottom i{font-style:normal;color:var(--b)}
 .network-hint{position:absolute;z-index:2;right:20px;top:48px;font:500 .55rem var(--mono,ui-monospace,monospace);letter-spacing:.12em;color:var(--mut);opacity:.7;pointer-events:none}
-@media(max-width:860px){.ai-network-scene{max-width:360px;height:280px;margin-inline:auto}}
-@media(max-width:520px){.ai-network-scene{height:260px;max-width:100%;border-radius:20px}.network-label{left:14px;right:14px;font-size:.52rem}.network-hint{right:14px;top:42px;font-size:.48rem}}
+@media(max-width:860px){.ai-network-scene{max-width:480px;height:350px;margin-inline:auto}}
+@media(max-width:520px){.ai-network-scene{height:310px;max-width:100%;border-radius:0}.network-label{left:5%;right:5%;font-size:.52rem}.network-hint{right:7%;top:42px;font-size:.48rem}}
 @media(prefers-reduced-motion:reduce){.ai-network-scene{cursor:default}}
 </style>
 </head>
