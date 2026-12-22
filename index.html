@@ -7,14 +7,14 @@
 <title>Aina Liaqat | AI Engineer &amp; Entrepreneur</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0f24;--fg:#e9ecff;--mut:#a3a9d4;--card:rgba(24,30,66,.55);--line:rgba(185,167,255,.18);--a:#b9a7ff;--b:#7ef0d0;--c:#ffb48a;--ink:#0a0f24}
+:root{--bg:#050b1c;--fg:#f2f6ff;--mut:#a6b4d1;--card:rgba(12,28,62,.62);--line:rgba(91,151,255,.24);--a:#7c8cff;--b:#36d9f5;--c:#b18cff;--ink:#050b1c}
 :root[data-theme=light]{--bg:#f3f1ff;--fg:#14183a;--mut:#555b86;--card:rgba(255,255,255,.7);--line:rgba(80,60,160,.18);--a:#6a4be0;--b:#0f9d82;--c:#d9642b;--ink:#fff}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--bg);color:var(--fg);font:400 1.05rem/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
-h1,h2,h3,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
+h1,h2,h3,.brand{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.08;letter-spacing:-.035em}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
 .glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--a) 22%,transparent),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%}
 .bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b),var(--c));z-index:30}
@@ -201,6 +201,42 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:860px){.ai-network-scene{max-width:480px;height:350px;margin-inline:auto}}
 @media(max-width:520px){.ai-network-scene{height:310px;max-width:100%;border-radius:0}.network-label{left:5%;right:5%;font-size:.52rem}.network-hint{right:7%;top:42px;font-size:.48rem}}
 @media(prefers-reduced-motion:reduce){.ai-network-scene{cursor:default}}
+
+/* Premium editorial + futuristic typography refresh */
+body{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.012em}
+h1,h2,h3,.brand{font-family:'Space Grotesk',system-ui,sans-serif}
+h1{font-size:clamp(3rem,6.7vw,5.8rem);line-height:.99;letter-spacing:-.065em;max-width:900px}
+h1 .g span,.gradient-text{background:linear-gradient(100deg,#42dcf5 0%,#6d9cff 48%,#b18cff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{grid-template-columns:1.2fr .8fr;gap:clamp(1.5rem,4vw,4rem)}
+.hero-intro{font-size:clamp(1rem,1.35vw,1.12rem);line-height:1.85;color:#b8c6df;max-width:58ch}
+.status{font:600 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;border-color:rgba(54,217,245,.32);color:#b9d8f4}
+h2{font-size:clamp(2.2rem,4.7vw,3.8rem);line-height:1.02;letter-spacing:-.055em;max-width:900px}
+main>section:not(.hero) h2{display:block;gap:0;margin-bottom:1.35rem}
+main>section:not(.hero) h2::before{content:attr(data-kicker);display:block;font:600 .68rem var(--mono);letter-spacing:.16em;color:var(--b);margin-bottom:.85rem;opacity:.95}
+main>section:not(.hero) h2::after{display:block;width:76px;height:3px;margin-top:1.15rem;background:linear-gradient(90deg,#36d9f5,#7c8cff,#b18cff)}
+.sub{font-size:1.04rem;line-height:1.85;color:#aebdd8;max-width:66ch}
+.lead{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.4;letter-spacing:-.035em}
+.prose p:not(.lead),.info p,.step p,.goal p,.timeline li p,.contact-panel p{line-height:1.85;color:#b3c2dc}
+.glass{background:linear-gradient(145deg,rgba(13,31,68,.76),rgba(8,16,39,.68));border-color:rgba(91,151,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 18px 60px -42px rgba(43,126,255,.5)}
+.site-header{background:rgba(5,11,28,.78);border-bottom-color:rgba(91,151,255,.2)}
+.nav-links{font:500 .78rem var(--mono);letter-spacing:.035em;text-transform:uppercase}
+.nav-links a.on{color:#fff;text-decoration:none;position:relative}
+.nav-links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:linear-gradient(90deg,#36d9f5,#b18cff);border-radius:2px}
+.brand-mark{border-radius:11px;box-shadow:0 0 24px rgba(54,217,245,.3)}
+.button{border-radius:999px;padding:.9rem 1.55rem;letter-spacing:-.01em}
+.button-primary{background:linear-gradient(105deg,#27c9ef,#687dff 58%,#a76bfa);color:#061025;box-shadow:0 12px 36px -14px #388dff}
+.button-quiet{border-color:rgba(106,164,255,.38);background:rgba(17,34,70,.55)}
+.skill,.step,.goal,.cert,.timeline li,.project{border-color:rgba(91,151,255,.22)}
+.skill h3,.info h3,.timeline h3,.step h3,.goal h3{font-size:1.25rem;letter-spacing:-.035em}
+.info{padding:1.55rem 1.6rem 1.7rem}
+.info p{font-size:.96rem}
+.art{background:radial-gradient(ellipse at 50% 40%,rgba(48,113,255,.28),transparent 65%),linear-gradient(135deg,rgba(32,65,130,.5),rgba(8,16,39,.9))}
+.tags span{color:#b7c9e5;border-color:rgba(91,151,255,.28)}
+.contact-panel{background:linear-gradient(125deg,rgba(14,35,77,.86),rgba(8,16,39,.82))}
+.footer{border-top-color:rgba(91,151,255,.2)}
+@media(max-width:860px){h1{font-size:clamp(2.7rem,10vw,4.4rem)}h2{font-size:clamp(2rem,8vw,3rem)}.hero{gap:1rem}.nav-links{font-size:.72rem}}
+@media(max-width:520px){h1{font-size:clamp(2.5rem,11vw,3.5rem)}.status{font-size:.62rem;letter-spacing:.07em}.hero-intro{font-size:.98rem;line-height:1.75}.lead{font-size:1.25rem}}
+
 </style>
 </head>
 <body>
@@ -252,10 +288,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <main>
 <section class="hero container" id="home">
   <div>
-    <p class="status"><span class="dot"></span> BS Artificial Intelligence Student · Pakistan</p>
-    <h1 id="title">I turn real-world challenges into <span class="g">intelligent solutions.</span></h1>
-    <p class="hero-intro">I’m <strong>Aina Liaqat</strong>, a BS Artificial Intelligence student building my path toward AI engineering and entrepreneurship. I’m interested in turning complex problems into practical solutions through programming, machine learning and thoughtful system design.</p>
-    <p class="typed-line">I’m an <span id="typed"></span><span class="caret"></span></p>
+    <p class="status"><span class="dot"></span> AI ENGINEERING · SYSTEM DESIGN · INNOVATION</p>
+    <h1 id="title">Building <span class="g">Intelligent Systems.</span><br>Solving <span class="g">Real-World Problems.</span></h1>
+    <p class="hero-intro">I’m <strong>Aina Liaqat</strong>, a BS Artificial Intelligence student exploring how technology can solve meaningful real-world problems. I combine programming, analytical thinking and system design to turn complex ideas into practical, intelligent solutions.</p>
+    <p class="typed-line">Currently exploring <span id="typed"></span><span class="caret"></span></p>
     <div class="hero-actions">
       <a class="button button-primary" href="#projects">See my projects</a>
       <a class="button button-quiet" href="#contact">Get in touch</a>
@@ -273,14 +309,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <section class="container" id="about">
   <div class="split">
-    <div><h2 class="rv">I start with the problem, then design the system.</h2><div class="ai-network-scene nn-about rv" aria-label="Interactive three-dimensional AI network visualization. Drag or touch to rotate.">
+    <div><h2 class="rv" data-kicker="ABOUT / MY APPROACH">Turning Complex Ideas <span class="gradient-text">Into Intelligent Solutions.</span></h2><div class="ai-network-scene nn-about rv" aria-label="Interactive three-dimensional AI network visualization. Drag or touch to rotate.">
       <canvas id="aiNetwork3D" aria-hidden="true"></canvas>
       <div class="network-label network-label-top">INTELLIGENT SYSTEMS <span>● LIVE</span></div>
       <div class="network-label network-label-bottom">DATA <i>→</i> LEARNING <i>→</i> INSIGHT</div>
       <span class="network-hint">DRAG TO EXPLORE</span>
     </div></div>
     <div class="prose glass rv" style="--d:2;padding:2rem">
-      <p class="lead">Meaningful technology begins with a clear understanding of the problem and the people it affects.</p>
+      <p class="lead">I believe great technology starts with understanding the problem — not simply writing the code.</p>
       <p>My approach is to break a challenge into smaller parts, understand how those parts connect, and plan the data and logic before building. I’m developing my programming foundation with C++ and Python while exploring how machine learning can find patterns and support better decisions.</p>
       <p>I’m especially interested in healthcare, pharmaceutical operations and other areas where well-designed AI tools could help people work with information more effectively. My goal is to create solutions that are useful, responsible, understandable and grounded in real needs.</p>
       <div class="term" aria-label="Profile summary"><div class="term-bar"><i></i><i></i><i></i></div><pre><span class="k">student</span>: <span class="v">"Aina Liaqat"</span>
@@ -293,7 +329,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </section>
 
 <section class="container" id="education">
-  <h2 class="rv">Education</h2>
+  <h2 class="rv" data-kicker="FOUNDATION / LEARNING">Learning, Building & Growing.</h2>
   <ol class="timeline">
     <li class="glass rv"><span class="when">In progress</span><h3>BS Artificial Intelligence</h3><p>Degree program covering programming, mathematics, machine learning and intelligent systems.</p></li>
     <li class="glass rv" style="--d:1"><span class="when">Core training</span><h3>C++, algorithms and problem solving</h3><p>Writing efficient, well-structured programs built on strong logic.</p></li>
@@ -302,7 +338,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </section>
 
 <section class="container" id="skills">
-  <h2 class="rv">Skills</h2>
+  <h2 class="rv" data-kicker="CAPABILITIES / TOOLKIT">Skills That Shape My Work.</h2>
   <p class="sub rv">My current learning areas combine programming fundamentals, analytical thinking, system design and an interest in building useful products. I’m continuing to develop these skills through coursework and projects.</p>
   <div class="filters rv" role="group" aria-label="Skill categories">
     <button class="filter active" data-f="all">All</button><button class="filter" data-f="tech">Technical</button><button class="filter" data-f="systems">Systems</button><button class="filter" data-f="biz">Business</button>
@@ -311,8 +347,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </section>
 
 <section class="container" id="projects">
-  <h2 class="rv">Projects</h2>
-  <p class="sub rv">A collection of learning projects and early prototypes exploring programming, AI concepts and real-world problem solving. Each project is a work in progress, and I’ll add implementation details and results as they become available.</p>
+  <h2 class="rv" data-kicker="SELECTED WORK / PROJECTS">Ideas Into Working Concepts.</h2>
+  <p class="sub rv">A selection of learning projects and early prototypes exploring AI, software development and real-world problem-solving. Each project reflects a step in my journey from understanding a challenge to designing and building a practical solution.</p>
   <div class="projects">
     <article class="project glass rv tilt">
       <div class="art" tabindex="0" role="button" aria-label="Replay AI learning journey: data, training, learning curves animation"><svg class="pv" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="AI learning journey: data, training, learning curves"><rect x="14" y="4" width="292" height="142" rx="10" style="fill:var(--bg);fill-opacity:.85;stroke:var(--line)"/><circle cx="28" cy="15" r="2.8" style="fill:var(--c)"/><circle cx="38" cy="15" r="2.8" style="fill:var(--a)"/><circle cx="48" cy="15" r="2.8" style="fill:var(--b)"/><path d="M14 26H306" style="stroke:var(--line)"/><circle class="k1" cx="34" cy="50" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.0s"/><circle class="k1" cx="52" cy="66" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.07s"/><circle class="k1" cx="44" cy="88" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.14s"/><circle class="k1" cx="68" cy="56" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.21000000000000002s"/><circle class="k1" cx="76" cy="80" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.28s"/><circle class="k1" cx="60" cy="104" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.35000000000000003s"/><circle class="k1" cx="92" cy="70" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.42000000000000004s"/><circle class="k1" cx="96" cy="96" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.49000000000000005s"/><circle class="k1" cx="40" cy="112" r="3.5" style="fill:var(--b);opacity:1;transition-delay:0.56s"/><text class="k1" x="66" y="130" text-anchor="middle" style="font:600 7.5px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Dataset</text><path class="k2 dr" pathLength="1" d="M104 82L126 82M121 78l5 4-5 4" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--mut);stroke-opacity:1;transition-delay:0s"/><rect class="k2" x="132" y="58" width="52" height="48" rx="10" style="fill:var(--a);fill-opacity:.14;stroke:var(--a);transition-delay:0s"/><circle class="k2 pl" cx="148" cy="72" r="3" style="fill:var(--a);opacity:1;transition-delay:0s"/><circle class="k2 pl" cx="148" cy="92" r="3" style="fill:var(--a);opacity:1;transition-delay:0.2s"/><circle class="k2 pl" cx="168" cy="82" r="3" style="fill:var(--a);opacity:1;transition-delay:0.4s"/><rect class="k2 gx" x="140" y="98" width="36" height="3" rx="1.5" style="fill:var(--b);opacity:1;;transition-delay:0s"/><text class="k2" x="158" y="118" text-anchor="middle" style="font:600 7.5px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Model</text><path class="k3 dr" pathLength="1" d="M188 82L206 82M201 78l5 4-5 4" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--mut);stroke-opacity:1;transition-delay:0s"/><path class="k3 dr" pathLength="1" d="M214 40V116H296" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--line);stroke-opacity:1;transition-delay:0.1s"/><path class="k3 dr" pathLength="1" d="M218 50C236 54 248 86 266 96S288 104 294 106" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--a);stroke-opacity:1;transition-delay:0.2s"/><path class="k3 dr" pathLength="1" d="M218 110C236 106 250 78 266 66S288 56 294 52" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--b);stroke-opacity:1;transition-delay:0.5s"/><text class="k3" x="255" y="132" text-anchor="middle" style="font:600 7px ui-monospace,Consolas,monospace;fill:var(--mut);transition-delay:0s">Loss ↓ · Accuracy ↑</text></svg><div class="flow"><span class="fl1">Data</span><i></i><span class="fl2">Training</span><i></i><span class="fl3">Curves</span></div></div>
@@ -342,7 +378,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </section>
 
 <section class="container" id="approach">
-  <h2 class="rv">My problem-solving process</h2>
+  <h2 class="rv" data-kicker="METHOD / HOW I THINK">From Problem To Practical Solution.</h2>
   <div class="steps">
     <div class="step glass rv"><h3>Understand</h3><p>Clarify the real problem, who experiences it and what a useful outcome would look like.</p></div>
     <div class="step glass rv" style="--d:1"><h3>Model</h3><p>Break the problem into components and map the information, rules and connections between them.</p></div>
@@ -352,7 +388,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </section>
 
 <section class="container" id="goals">
-  <h2 class="rv">What I’m working toward</h2>
+  <h2 class="rv" data-kicker="VISION / WHAT’S NEXT">Building With Purpose.</h2>
   <div class="goals">
     <div class="goal glass rv"><h3>Build strong foundations</h3><p>Strengthen my C++ and Python skills, problem-solving ability, mathematics and understanding of machine learning.</p></div>
     <div class="goal glass rv" style="--d:1"><h3>Turn learning into projects</h3><p>Build and document practical projects, improve their functionality and take part in relevant AI competitions and collaborative opportunities.</p></div>
@@ -362,7 +398,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <section class="container" id="contact">
   <div class="contact-panel glass rv">
-    <div><h2>Let’s build something meaningful.</h2><p>I’m interested in learning, collaborating and exploring practical ideas in AI, software and intelligent systems. If you have a project or problem worth discussing, feel free to reach out.</p></div>
+    <div><h2 data-kicker="CONTACT / COLLABORATE">Let’s Create What’s Next.</h2><p>Have an interesting idea, a real-world challenge or an opportunity to collaborate? I’m always open to meaningful conversations around AI, technology and intelligent systems.</p></div>
     <div class="contact-links">
       <a href="mailto:ainamaryam1119@gmail.com" class="contact-link"><span>Email</span><strong>ainamaryam1119@gmail.com</strong></a>
       <a href="https://www.linkedin.com/in/aina-liaqat-8605a3449" target="_blank" rel="noreferrer" class="contact-link"><span>LinkedIn</span><strong>Connect with me</strong></a>
@@ -395,7 +431,7 @@ const root=document.documentElement;
  });wrap(t,false)})();
 
 /* Typed line */
-(function(){const w=['AI Student','Aspiring AI Engineer','AI Enthusiast'],el=$('#typed');
+(function(){const w=['Artificial Intelligence','System Design','Machine Learning'],el=$('#typed');
  if(calm){el.textContent=w[0];return}
  let i=0,j=0,del=false;(function tick(){const s=w[i];el.textContent=s.slice(0,j);
   if(!del&&j===s.length){del=true;return setTimeout(tick,1500)}
