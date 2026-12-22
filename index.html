@@ -191,7 +191,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .art{align-items:stretch}.stage3d,.flow{align-self:stretch;width:100%}
 
 /* Interactive 3D AI network — tuned to the portfolio's violet/mint palette */
-.ai-network-scene{position:relative;isolation:isolate;width:100%;max-width:440px;height:330px;margin:1.6rem auto 0;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--a) 17%,transparent),transparent 58%),linear-gradient(145deg,color-mix(in srgb,var(--card) 92%,var(--bg)),color-mix(in srgb,var(--bg) 88%,transparent));box-shadow:inset 0 0 55px color-mix(in srgb,var(--a) 9%,transparent),0 22px 60px -35px var(--a);touch-action:pan-y;cursor:grab}
+.ai-network-scene{position:relative;isolation:isolate;width:100%;max-width:470px;height:350px;margin:1.6rem auto 0;overflow:hidden;border:1px solid color-mix(in srgb,var(--a) 38%,var(--line));border-radius:28px;background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--a) 23%,transparent),transparent 55%),radial-gradient(ellipse at 18% 18%,color-mix(in srgb,var(--b) 12%,transparent),transparent 48%),linear-gradient(145deg,color-mix(in srgb,var(--card) 94%,var(--bg)),color-mix(in srgb,var(--bg) 91%,transparent));box-shadow:inset 0 0 70px color-mix(in srgb,var(--a) 12%,transparent),0 26px 70px -34px color-mix(in srgb,var(--a) 65%,transparent);touch-action:pan-y;cursor:grab;transform:translateZ(0)}
 .ai-network-scene:active{cursor:grabbing}
 .ai-network-scene::before,.ai-network-scene::after{content:"";position:absolute;inset:13px;border:1px solid color-mix(in srgb,var(--a) 16%,transparent);border-radius:18px;pointer-events:none}
 .ai-network-scene::after{inset:24px;border-style:dashed;opacity:.45}
@@ -525,24 +525,25 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
  root.add(shell);
  const rings=[];
  for(let i=0;i<4;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.9+i*.22,.012,5,100),mat(i%2?colors.b:colors.a,.55-i*.07));ring.rotation.set(.55+i*.55,.3+i*.4,.2);root.add(ring);rings.push(ring)}
- const count=84,positions=[],nodes=[];
+ const count=144,positions=[],nodes=[];
  for(let i=0;i<count;i++){const u=Math.random()*2-1,ang=Math.random()*Math.PI*2,r=2.0+Math.random()*1.2,q=Math.sqrt(1-u*u);const v=new THREE.Vector3(r*q*Math.cos(ang),r*u*.78,r*q*Math.sin(ang));positions.push(v);nodes.push(v.x,v.y,v.z)}
  const nodeGeo=new THREE.BufferGeometry();nodeGeo.setAttribute('position',new THREE.Float32BufferAttribute(nodes,3));
  const nodeMat=new THREE.PointsMaterial({color:colors.b,size:.055,transparent:true,opacity:.9,sizeAttenuation:true});
  root.add(new THREE.Points(nodeGeo,nodeMat));
  const links=[];
- for(let i=0;i<count;i++){const nearest=positions.map((v,j)=>({j,d:v.distanceTo(positions[i])})).filter(x=>x.j!==i).sort((a,b)=>a.d-b.d).slice(0,3);nearest.forEach(x=>{if(x.j>i)links.push(positions[i],positions[x.j])})}
+ for(let i=0;i<count;i++){const nearest=positions.map((v,j)=>({j,d:v.distanceTo(positions[i])})).filter(x=>x.j!==i).sort((a,b)=>a.d-b.d) .slice(0,4);nearest.forEach(x=>{if(x.j>i)links.push(positions[i],positions[x.j])})}
  const linkData=[];links.forEach(pair=>pair.forEach(v=>linkData.push(v.x,v.y,v.z)));
  const linkGeo=new THREE.BufferGeometry();linkGeo.setAttribute('position',new THREE.Float32BufferAttribute(linkData,3));
- const linkMat=new THREE.LineBasicMaterial({color:colors.a,transparent:true,opacity:.22});
+ const linkMat=new THREE.LineBasicMaterial({color:colors.a,transparent:true,opacity:.3});
  root.add(new THREE.LineSegments(linkGeo,linkMat));
  const particles=new THREE.Group();root.add(particles);
- for(let i=0;i<18;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.025,8,8),mat(i%2?colors.b:colors.a));p.userData.phase=i/18*Math.PI*2;particles.add(p)}
- const halo=new THREE.Mesh(new THREE.TorusGeometry(2.65,.006,4,120),mat(colors.b,.25));halo.rotation.x=1.2;root.add(halo);
+ for(let i=0;i<28;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.025,8,8),mat(i%2?colors.b:colors.a));p.userData.phase=i/18*Math.PI*2;particles.add(p)}
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(2.65,.006,4,160),mat(colors.b,.32));halo.rotation.x=1.2;root.add(halo);
+ const outerHalo=new THREE.Mesh(new THREE.TorusGeometry(3.05,.008,4,160),mat(colors.a,.2));outerHalo.rotation.set(1.05,.35,.2);root.add(outerHalo);
  let targetX=-.12,targetY=.25,dragging=false,lastX=0,lastY=0,auto=true;
  host.addEventListener('pointerdown',e=>{dragging=true;auto=false;lastX=e.clientX;lastY=e.clientY;host.setPointerCapture(e.pointerId)});
  host.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;targetY+=dx*.008;targetX+=dy*.008;targetX=Math.max(-1.05,Math.min(1.05,targetX));lastX=e.clientX;lastY=e.clientY});
- const release=()=>{dragging=false};host.addEventListener('pointerup',release);host.addEventListener('pointercancel',release);
+ const release=()=>{dragging=false;auto=true};host.addEventListener('pointerup',release);host.addEventListener('pointercancel',release);
  host.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')targetY-=.15;if(e.key==='ArrowRight')targetY+=.15;if(e.key==='ArrowUp')targetX-=.15;if(e.key==='ArrowDown')targetX+=.15});
  host.tabIndex=0;
  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
@@ -552,7 +553,7 @@ a.addEventListener('click',run);a.addEventListener('keydown',e=>{if(e.key==='Ent
  function recolor(){colors=palette();core.material.color.copy(colors.a);inner.material.color.copy(colors.b);shell.material.color.copy(colors.a);nodeMat.color.copy(colors.b);linkMat.color.copy(colors.a);rings.forEach((r,i)=>r.material.color.copy(i%2?colors.b:colors.a));particles.children.forEach((p,i)=>p.material.color.copy(i%2?colors.b:colors.a));halo.material.color.copy(colors.b)}
  const themeObserver=new MutationObserver(recolor);themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  let tick=0;
- function draw(){if(!active||!renderer)return;raf=requestAnimationFrame(draw);if(!reduced&&!dragging&&auto)targetY+=.0018;tick+=reduced?0:.012;root.rotation.y+=(targetY-root.rotation.y)*.055;root.rotation.x+=(targetX-root.rotation.x)*.055;core.rotation.x=tick*.25;core.rotation.y=-tick*.32;inner.rotation.x=-tick*.4;inner.rotation.y=tick*.5;shell.rotation.y=-tick*.12;rings.forEach((r,i)=>{r.rotation.z+=reduced?0:(i%2?-.003:.004);r.rotation.x+=reduced?0:.001});particles.children.forEach(p=>{const a=tick*1.4+p.userData.phase;p.position.set(Math.cos(a)*(2.1+.18*Math.sin(a*2)),Math.sin(a*1.7)*1.45,Math.sin(a)*(2.1+.18*Math.cos(a*2)))});renderer.render(scene,camera)}
+ function draw(){if(!active||!renderer)return;raf=requestAnimationFrame(draw);if(!reduced&&!dragging&&auto)targetY+=.0018;tick+=reduced?0:.012;root.rotation.y+=(targetY-root.rotation.y)*.055;root.rotation.x+=(targetX-root.rotation.x)*.055;core.rotation.x=tick*.25;core.rotation.y=-tick*.32;inner.rotation.x=-tick*.4;inner.rotation.y=tick*.5;shell.rotation.y=-tick*.12;rings.forEach((r,i)=>{r.rotation.z+=reduced?0:(i%2?-.0035:.0045);r.rotation.x+=reduced?0:.001});outerHalo.rotation.z+=reduced?0:-.0018;particles.children.forEach(p=>{const a=tick*1.4+p.userData.phase;p.position.set(Math.cos(a)*(2.1+.18*Math.sin(a*2)),Math.sin(a*1.7)*1.45,Math.sin(a)*(2.1+.18*Math.cos(a*2)))});renderer.render(scene,camera)}
  draw();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active)draw()});
  window.addEventListener('beforeunload',()=>{cancelAnimationFrame(raf);ro.disconnect();observer.disconnect();themeObserver.disconnect();renderer.dispose()},{once:true});
